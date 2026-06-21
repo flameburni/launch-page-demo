@@ -1,0 +1,497 @@
+<!--
+  ============================================================
+  COMING SOON — LAUNCH PAGE TEMPLATE
+  ============================================================
+  Thanks for using this template! Here's everything you'll
+  want to customize, in the order you'll likely touch them:
+
+  1. PAGE TITLE
+     Line below: <title>Coming Soon — Launch Page Template</title>
+     Change to your product/brand name. This shows in the
+     browser tab and search results.
+
+  2. LAUNCH DATE
+     Find "CONFIG" inside the <script> near the bottom.
+     Either set an exact date with new Date(YYYY, MM, DD, HH, MM)
+     — remember months are 0-11, so January = 0 — or leave the
+     default, which auto-counts down 10 days from today.
+
+  3. HEADLINE & SUBTEXT
+     Find the <h1> and the <p class="subtext"> in the <body>.
+     Swap in your own copy. Keep it short — this page works
+     best with one clear sentence, not a paragraph.
+
+  4. SOCIAL LINKS
+     Find the <div class="socials"> section. Replace each
+     href="#" with your real profile URLs.
+
+  5. ACCENT COLOR
+     Find ":root" at the top of the <style> block.
+     Change --accent to any hex color to re-theme the whole
+     page (buttons, glowing dot, highlighted word) in one edit.
+
+  6. EMAIL SIGNUP (IMPORTANT)
+     Right now, submitting the form just logs the email to the
+     browser console — it does NOT actually collect or send
+     anywhere. Find "Signup form" inside the <script> tag and
+     connect it to a real service, for example:
+       - Mailchimp / ConvertKit form action URL
+       - A Google Form
+       - Your own backend / API endpoint
+     Search "how to connect an HTML form to Mailchimp" (or your
+     provider of choice) if you're not sure how — it's usually
+     a 5-minute setup on their end.
+
+  Everything else (fonts, spacing, animations) works out of the
+  box and doesn't need to be touched unless you want to.
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon — Launch Page Template</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --bg-elevated: #111216;
+    --border: #1f2023;
+    --border-strong: #2a2b30;
+    --text: #ededed;
+    --text-muted: #8a8f98;
+    --text-faint: #5c6068;
+    --accent: #e8a33d;
+    --accent-dim: rgba(232, 163, 61, 0.12);
+    --violet: #5b4fe8;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+  }
+
+  /* subtle grain texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* faint violet glow, top of page only */
+  body::after {
+    content: "";
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 500px;
+    background: radial-gradient(ellipse at center, rgba(91, 79, 232, 0.16), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ---------- Eyebrow ---------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+    background: var(--bg-elevated);
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px 1px rgba(232, 163, 61, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ---------- Headline ---------- */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  h1 .accent { color: var(--accent); }
+
+  .subtext {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 440px;
+    margin-bottom: 48px;
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .unit-box {
+    width: 76px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .unit-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .unit-value {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 30px;
+    color: var(--text);
+    z-index: 1;
+    transition: opacity 0.15s ease;
+  }
+
+  .unit-value.tick {
+    animation: tick 0.4s ease;
+  }
+
+  @keyframes tick {
+    0% { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .unit-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  .colon {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    color: var(--border-strong);
+    align-self: center;
+    margin-top: -22px;
+  }
+
+  /* ---------- Signup ---------- */
+  .signup {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .signup input {
+    flex: 1;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .signup input::placeholder { color: var(--text-faint); }
+  .signup input:focus { border-color: var(--accent); }
+
+  .signup button {
+    background: var(--accent);
+    color: #1a1305;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.2s ease, transform 0.1s ease;
+  }
+
+  .signup button:hover { filter: brightness(1.08); }
+  .signup button:active { transform: scale(0.97); }
+
+  .signup button:focus-visible,
+  .signup input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .form-note {
+    font-size: 12.5px;
+    color: var(--text-faint);
+    margin-bottom: 56px;
+    min-height: 16px;
+  }
+
+  .form-note.success { color: var(--accent); }
+
+  /* ---------- Socials ---------- */
+  .socials {
+    display: flex;
+    gap: 22px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  .socials a {
+    color: var(--text-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .socials a:hover {
+    color: var(--text);
+    background: var(--bg-elevated);
+  }
+
+  .socials svg { width: 18px; height: 18px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 480px) {
+    .unit-box { width: 58px; height: 66px; }
+    .unit-value { font-size: 22px; }
+    .countdown { gap: 8px; }
+    .colon { margin-top: -16px; font-size: 18px; }
+    .signup { flex-direction: column; }
+    .signup button { padding: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span id="eyebrow-text">Launching soon</span>
+    </div>
+
+    <h1>Something new is<br>almost <span class="accent">ready</span>.</h1>
+
+    <p class="subtext">
+      Leave your email and we'll let you know the moment doors open. No spam, just one note when it's time.
+    </p>
+
+    <div class="countdown" id="countdown" aria-label="Time remaining until launch">
+      <div class="unit">
+        <div class="unit-box"><span class="unit-value" id="days">00</span></div>
+        <span class="unit-label">Days</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="unit-box"><span class="unit-value" id="hours">00</span></div>
+        <span class="unit-label">Hours</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="unit-box"><span class="unit-value" id="minutes">00</span></div>
+        <span class="unit-label">Mins</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="unit-box"><span class="unit-value" id="seconds">00</span></div>
+        <span class="unit-label">Secs</span>
+      </div>
+    </div>
+
+    <form class="signup" id="signup-form">
+      <input
+        type="email"
+        id="email-input"
+        placeholder="you@email.com"
+        required
+        aria-label="Email address">
+      <button type="submit">Notify me</button>
+    </form>
+    <p class="form-note" id="form-note"></p>
+
+    <div class="socials">
+      <a href="#" aria-label="X / Twitter" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+          <circle cx="12" cy="12" r="4.3"/>
+          <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11.001-4.124 2.062 2.062 0 010 4.124zM7.119 20.452H3.554V9h3.565v11.452z"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // ---------- CONFIG ----------
+    // Set explicit launch date: new Date(YYYY, MM (0-11), DD, HH, MM)
+    // NOTE: In JS, months are 0-indexed (0 = Jan, 11 = Dec).
+    // Defaulting to 10 days from today if not customized by template buyer.
+    const DEFAULT_TARGET = new Date();
+    DEFAULT_TARGET.setDate(DEFAULT_TARGET.getDate() + 10);
+
+    const LAUNCH_DATE = DEFAULT_TARGET.getTime();
+
+    const els = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds'),
+    };
+
+    let prevValues = { days: null, hours: null, minutes: null, seconds: null };
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = LAUNCH_DATE - now;
+
+      if (diff <= 0) {
+        Object.values(els).forEach(el => el.textContent = '00');
+        document.getElementById('eyebrow-text').textContent = "We're live";
+        clearInterval(timer);
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      setVal('days', d);
+      setVal('hours', h);
+      setVal('minutes', m);
+      setVal('seconds', s);
+    }
+
+    function setVal(key, value) {
+      const padded = String(value).padStart(2, '0');
+      if (prevValues[key] !== padded) {
+        els[key].textContent = padded;
+        els[key].classList.remove('tick');
+        void els[key].offsetWidth; // trigger reflow for animation restart
+        els[key].classList.add('tick');
+        prevValues[key] = padded;
+      }
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    // ---------- Signup form ----------
+    const form = document.getElementById('signup-form');
+    const note = document.getElementById('form-note');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value.trim();
+
+      if (!email) return;
+
+      // Replace this with your actual email capture endpoint
+      // (Mailchimp, ConvertKit, a Google Form, your own API, etc.)
+      console.log('Captured email:', email);
+
+      note.textContent = "You're on the list. We'll be in touch.";
+      note.classList.add('success');
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
